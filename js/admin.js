@@ -85,6 +85,13 @@ let timerAnimationId = null;
 
 let startLocked = false;
 
+const starterAudio =
+    new Audio(
+        "assets/audio/take-your-marks.mp3"
+    );
+
+starterAudio.preload = "auto";
+
 /* ======================================================
    Initialize
 ====================================================== */
@@ -558,9 +565,48 @@ startButton.addEventListener(
 
     "click",
 
-    startRace
+    startSequence
 
 );
+
+async function startSequence(){
+
+    if(startLocked){
+        return;
+    }
+
+    startLocked = true;
+
+    startButton.disabled = true;
+
+    try{
+
+        starterAudio.currentTime = 0;
+
+        await starterAudio.play();
+
+        starterAudio.onended = async ()=>{
+
+    await startRace();
+
+    startLocked = false;
+
+    startButton.disabled = false;
+
+};
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        startLocked = false;
+
+        startButton.disabled = false;
+
+    }
+
+}
 
 async function startRace(){
 
