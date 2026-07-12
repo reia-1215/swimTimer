@@ -575,6 +575,14 @@ async function startSequence(){
         return;
     }
 
+    if(
+    !confirmDialog(
+        "計測を開始しますか？"
+    )
+){
+    return;
+}
+
     startLocked = true;
 
     startButton.disabled = true;
@@ -636,21 +644,6 @@ async function startRace(){
 
     }
 
-    if(
-
-        !confirmDialog(
-
-            "計測を開始しますか？"
-
-        )
-
-    ){
-
-        startLocked = false;
-
-        return;
-
-    }
 
     startButton.disabled = true;
 
