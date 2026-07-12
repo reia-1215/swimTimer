@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,initial-scale=1.0,user-scalable=no">
+
+    <title>SwimTimer | Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page">
+
+        <!-- タイトル -->
+
+        <div class="card">
+
+            <h1>
+
+                SwimTimer
+
+            </h1>
+
+            <p class="subtitle">
+
+                管理者画面
+
+            </p>
+
+        </div>
+
+
+        <!-- 接続 -->
+
+        <div
+            id="connectionStatus"
+            class="connection connected">
+
+            <div class="connection-dot"></div>
+
+            <div class="connection-text">
+
+                接続中
+
+            </div>
+
+        </div>
+
+
+        <!-- 種目 -->
+
+        <div class="card">
+
+            <div class="section-title">
+
+                種目
+
+            </div>
+
+            <div class="event-distance">
+
+                <button
+
+                    id="distance50"
+
+                    class="distance-button active">
+
+                    50m
+
+                </button>
+
+                <button
+
+                    id="distance100"
+
+                    class="distance-button">
+
+                    100m
+
+                </button>
+
+                <button
+
+                    id="distance200"
+
+                    class="distance-button">
+
+                    200m
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 操作 -->
+
+        <div class="card">
+
+            <div class="event-actions">
+
+                <button
+
+                    id="startButton"
+
+                    class="btn btn-success">
+
+                    START
+
+                </button>
+
+                <button
+
+                    id="resetButton"
+
+                    class="btn btn-danger">
+
+                    RESET
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- レーン一覧 -->
+
+        <div
+            id="laneContainer"
+            class="section">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script
+    type="module"
+    src="js/firebase.js">
+</script>
+
+<script
+    type="module"
+    src="js/common.js">
+</script>
+
+<script
+    type="module"
+    src="js/ui.js">
+</script>
+
+<script
+    type="module"
+    src="js/admin.js">
+</script>
+
+</body>
+
+</html>

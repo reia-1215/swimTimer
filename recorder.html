@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,initial-scale=1.0,user-scalable=no">
+
+    <title>SwimTimer | Recorder</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page">
+
+        <!-- 接続状態 -->
+
+        <div
+            id="connectionStatus"
+            class="connection disconnected">
+
+            <div class="connection-dot"></div>
+
+            <div class="connection-text">
+
+                接続確認中
+
+            </div>
+
+        </div>
+
+
+        <!-- 選手情報 -->
+
+        <div class="card recorder-info">
+
+            <div class="info-row">
+
+                <div class="info-label">
+
+                    名前
+
+                </div>
+
+                <div
+                    id="nameText"
+                    class="info-value">
+
+                    --
+
+                </div>
+
+            </div>
+
+            <div class="info-row">
+
+                <div class="info-label">
+
+                    レーン
+
+                </div>
+
+                <div
+                    id="laneText"
+                    class="info-value">
+
+                    --
+
+                </div>
+
+            </div>
+
+            <div class="info-row">
+
+                <div class="info-label">
+
+                    種目
+
+                </div>
+
+                <div
+                    id="distanceText"
+                    class="info-value">
+
+                    --
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- タイマー -->
+
+        <div class="timer-card">
+
+            <div class="timer-label">
+
+                現在タイム
+
+            </div>
+
+            <div
+                id="timerDisplay"
+                class="timer-display">
+
+                0.00
+
+            </div>
+
+        </div>
+
+
+        <!-- 状態 -->
+
+        <div class="card">
+
+            <div
+                id="stateBadge"
+                class="badge badge-warning">
+
+                START待機
+
+            </div>
+
+        </div>
+
+
+        <!-- 操作 -->
+
+        <div class="control-area">
+
+            <button
+
+                id="lapButton"
+
+                class="control-button control-lap hidden">
+
+                LAP
+
+            </button>
+
+            <button
+
+                id="stopButton"
+
+                class="control-button control-stop hidden">
+
+                STOP
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script
+    type="module"
+    src="js/firebase.js">
+</script>
+
+<script
+    type="module"
+    src="js/common.js">
+</script>
+
+<script
+    type="module"
+    src="js/ui.js">
+</script>
+
+<script
+    type="module"
+    src="js/recorder.js">
+</script>
+
+</body>
+
+</html>

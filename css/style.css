@@ -1,0 +1,1379 @@
+/* ==========================================================
+   SwimTimer
+   style.css
+   Part 1 / 3
+   ========================================================== */
+
+
+/* ==========================================================
+   CSS RESET
+   ========================================================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    font-size:16px;
+    -webkit-text-size-adjust:100%;
+    touch-action:manipulation;
+}
+
+body{
+    min-height:100vh;
+
+    font-family:
+        "Noto Sans JP",
+        "Hiragino Sans",
+        "Yu Gothic",
+        sans-serif;
+
+    background:#111827;
+
+    color:#F9FAFB;
+
+    overflow-x:hidden;
+
+    -webkit-font-smoothing:antialiased;
+
+    -moz-osx-font-smoothing:grayscale;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+ul,
+ol{
+    list-style:none;
+}
+
+
+/* ==========================================================
+   COLOR THEME
+   ========================================================== */
+
+:root{
+
+    --bg:#111827;
+
+    --card:#1F2937;
+
+    --card-light:#374151;
+
+    --primary:#3B82F6;
+
+    --primary-dark:#2563EB;
+
+    --success:#10B981;
+
+    --warning:#F59E0B;
+
+    --danger:#EF4444;
+
+    --text:#F9FAFB;
+
+    --text-sub:#9CA3AF;
+
+    --border:#374151;
+
+    --shadow:
+        0 8px 24px rgba(0,0,0,.35);
+
+    --radius:18px;
+
+    --transition:.2s ease;
+
+}
+
+
+/* ==========================================================
+   LAYOUT
+   ========================================================== */
+
+body{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    padding:18px;
+
+}
+
+.container{
+
+    width:100%;
+
+    max-width:480px;
+
+}
+
+.page{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+
+/* ==========================================================
+   CARD
+   ========================================================== */
+
+.card{
+
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.home-card{
+
+    margin-top:40px;
+
+    background:var(--card);
+
+    border-radius:24px;
+
+    padding:30px 24px;
+
+    box-shadow:var(--shadow);
+
+}
+
+
+/* ==========================================================
+   TITLE
+   ========================================================== */
+
+h1{
+
+    font-size:2rem;
+
+    text-align:center;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+h2{
+
+    font-size:1.4rem;
+
+    margin-bottom:12px;
+
+}
+
+h3{
+
+    font-size:1.1rem;
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:var(--text-sub);
+
+    margin-bottom:32px;
+
+    line-height:1.6;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+
+/* ==========================================================
+   BUTTON
+   ========================================================== */
+
+.btn{
+
+    width:100%;
+
+    min-height:56px;
+
+    border-radius:16px;
+
+    font-size:1.1rem;
+
+    font-weight:700;
+
+    transition:var(--transition);
+
+}
+
+.btn:active{
+
+    transform:scale(.98);
+
+}
+
+.btn:disabled{
+
+    opacity:.5;
+
+    pointer-events:none;
+
+}
+
+
+/* ---------- Primary ---------- */
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+.btn-primary:hover{
+
+    background:var(--primary-dark);
+
+}
+
+
+/* ---------- Success ---------- */
+
+.btn-success{
+
+    background:var(--success);
+
+    color:white;
+
+}
+
+
+/* ---------- Warning ---------- */
+
+.btn-warning{
+
+    background:var(--warning);
+
+    color:white;
+
+}
+
+
+/* ---------- Danger ---------- */
+
+.btn-danger{
+
+    background:var(--danger);
+
+    color:white;
+
+}
+
+
+/* ---------- Gray ---------- */
+
+.btn-gray{
+
+    background:var(--card-light);
+
+    color:white;
+
+}
+
+
+/* ==========================================================
+   HOME BUTTON
+   ========================================================== */
+
+.home-button{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:100%;
+
+    min-height:64px;
+
+    border-radius:18px;
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+    margin-top:18px;
+
+    transition:var(--transition);
+
+}
+
+.home-button:active{
+
+    transform:scale(.98);
+
+}
+
+.home-button.admin{
+
+    background:var(--primary);
+
+}
+
+.home-button.join{
+
+    background:var(--success);
+
+}
+
+
+/* ==========================================================
+   INPUT
+   ========================================================== */
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    margin-bottom:18px;
+
+}
+
+.input-group label{
+
+    font-weight:700;
+
+}
+
+input,
+select{
+
+    width:100%;
+
+    height:52px;
+
+    border-radius:14px;
+
+    border:2px solid var(--border);
+
+    background:#0F172A;
+
+    color:white;
+
+    padding:0 14px;
+
+    outline:none;
+
+    transition:var(--transition);
+
+}
+
+input:focus,
+select:focus{
+
+    border-color:var(--primary);
+
+}
+
+input::placeholder{
+
+    color:var(--text-sub);
+
+}
+
+
+/* ==========================================================
+   BADGE
+   ========================================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:6px 14px;
+
+    border-radius:999px;
+
+    font-size:.85rem;
+
+    font-weight:700;
+
+}
+
+.badge-success{
+
+    background:rgba(16,185,129,.18);
+
+    color:var(--success);
+
+}
+
+.badge-warning{
+
+    background:rgba(245,158,11,.18);
+
+    color:var(--warning);
+
+}
+
+.badge-danger{
+
+    background:rgba(239,68,68,.18);
+
+    color:var(--danger);
+
+}
+
+.badge-primary{
+
+    background:rgba(59,130,246,.18);
+
+    color:var(--primary);
+
+}
+
+/* ==========================================================
+   GRID
+   ========================================================== */
+
+.grid{
+
+    display:grid;
+
+    gap:16px;
+
+}
+
+.grid-2{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.grid-3{
+
+    grid-template-columns:repeat(3,1fr);
+
+}
+
+.grid-6{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+
+/* ==========================================================
+   SECTION
+   ========================================================== */
+
+.section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.section-title{
+
+    font-size:1.15rem;
+
+    font-weight:700;
+
+    margin-bottom:4px;
+
+}
+
+
+/* ==========================================================
+   RECORDER INFO
+   ========================================================== */
+
+.recorder-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.info-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.info-label{
+
+    color:var(--text-sub);
+
+    font-size:.95rem;
+
+}
+
+.info-value{
+
+    font-weight:700;
+
+    font-size:1rem;
+
+}
+
+
+/* ==========================================================
+   TIMER
+   ========================================================== */
+
+.timer-card{
+
+    background:var(--card);
+
+    border-radius:22px;
+
+    padding:28px 20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.timer-display{
+
+    width:100%;
+
+    text-align:center;
+
+    font-size:3.8rem;
+
+    font-weight:700;
+
+    font-variant-numeric:tabular-nums;
+
+    letter-spacing:2px;
+
+    line-height:1.2;
+
+    margin:14px 0;
+
+}
+
+.timer-label{
+
+    text-align:center;
+
+    color:var(--text-sub);
+
+    font-size:.95rem;
+
+}
+
+
+/* ==========================================================
+   CONTROL BUTTON
+   ========================================================== */
+
+.control-area{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.control-button{
+
+    width:100%;
+
+    min-height:72px;
+
+    border-radius:20px;
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    transition:var(--transition);
+
+}
+
+.control-button:active{
+
+    transform:scale(.98);
+
+}
+
+.control-stop{
+
+    background:var(--danger);
+
+    color:#fff;
+
+}
+
+.control-lap{
+
+    background:var(--warning);
+
+    color:#fff;
+
+}
+
+.control-disabled{
+
+    background:var(--card-light);
+
+    color:var(--text-sub);
+
+    pointer-events:none;
+
+}
+
+
+/* ==========================================================
+   ADMIN EVENT PANEL
+   ========================================================== */
+
+.event-panel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.event-distance{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:12px;
+
+}
+
+.distance-button{
+
+    height:56px;
+
+    border-radius:16px;
+
+    background:var(--card-light);
+
+    color:#fff;
+
+    font-size:1.05rem;
+
+    font-weight:700;
+
+    transition:var(--transition);
+
+}
+
+.distance-button.active{
+
+    background:var(--primary);
+
+}
+
+.event-actions{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:14px;
+
+}
+
+
+/* ==========================================================
+   LANE CARD
+   ========================================================== */
+
+.lane-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+    padding:18px;
+
+    background:var(--card);
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.lane-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.lane-title{
+
+    font-size:1.1rem;
+
+    font-weight:700;
+
+}
+
+.lane-name{
+
+    font-size:1rem;
+
+    font-weight:600;
+
+}
+
+.lane-status{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+}
+
+.lane-time{
+
+    font-size:1.6rem;
+
+    font-weight:700;
+
+    font-variant-numeric:tabular-nums;
+
+}
+
+.lane-splits{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.split-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-size:.95rem;
+
+}
+
+.split-label{
+
+    color:var(--text-sub);
+
+}
+
+.split-value{
+
+    font-weight:700;
+
+}
+
+/* ==========================================================
+   CONNECTION STATUS
+   ========================================================== */
+
+.connection{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:12px 16px;
+
+    border-radius:14px;
+
+    background:var(--card);
+
+    box-shadow:var(--shadow);
+
+}
+
+.connection-dot{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:var(--warning);
+
+}
+
+.connection.connected .connection-dot{
+
+    background:var(--success);
+
+}
+
+.connection.disconnected .connection-dot{
+
+    background:var(--danger);
+
+}
+
+.connection-text{
+
+    font-size:.95rem;
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================================
+   STATUS BAR
+   ========================================================== */
+
+.status-bar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.status-item{
+
+    flex:1;
+
+    background:var(--card);
+
+    border-radius:14px;
+
+    padding:14px;
+
+    text-align:center;
+
+}
+
+.status-title{
+
+    font-size:.8rem;
+
+    color:var(--text-sub);
+
+    margin-bottom:6px;
+
+}
+
+.status-value{
+
+    font-size:1rem;
+
+    font-weight:700;
+
+}
+
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+
+.toast-container{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:24px;
+
+    transform:translateX(-50%);
+
+    width:calc(100% - 32px);
+
+    max-width:420px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    z-index:9999;
+
+    pointer-events:none;
+
+}
+
+.toast{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:54px;
+
+    padding:14px 18px;
+
+    border-radius:16px;
+
+    color:#fff;
+
+    font-weight:700;
+
+    box-shadow:var(--shadow);
+
+    animation:toastIn .25s ease;
+
+}
+
+.toast-success{
+
+    background:var(--success);
+
+}
+
+.toast-warning{
+
+    background:var(--warning);
+
+}
+
+.toast-danger{
+
+    background:var(--danger);
+
+}
+
+.toast-info{
+
+    background:var(--primary);
+
+}
+
+
+/* ==========================================================
+   LOADING
+   ========================================================== */
+
+.loading-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(17,24,39,.82);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    z-index:9998;
+
+}
+
+.loading-spinner{
+
+    width:56px;
+
+    height:56px;
+
+    border:5px solid rgba(255,255,255,.15);
+
+    border-top:5px solid var(--primary);
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+.loading-text{
+
+    font-size:1rem;
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================================
+   MODAL
+   ========================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    z-index:9997;
+
+}
+
+.modal-card{
+
+    width:100%;
+
+    max-width:420px;
+
+    background:var(--card);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.modal-title{
+
+    font-size:1.2rem;
+
+    font-weight:700;
+
+    margin-bottom:14px;
+
+}
+
+.modal-content{
+
+    line-height:1.8;
+
+    color:var(--text-sub);
+
+}
+
+.modal-actions{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:12px;
+
+    margin-top:24px;
+
+}
+
+
+/* ==========================================================
+   ANIMATION
+   ========================================================== */
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes toastIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes pop{
+
+    from{
+
+        transform:scale(.96);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+/* ==========================================================
+   UTILITY
+   ========================================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.mt-8{
+
+    margin-top:8px;
+
+}
+
+.mt-12{
+
+    margin-top:12px;
+
+}
+
+.mt-16{
+
+    margin-top:16px;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mt-24{
+
+    margin-top:24px;
+
+}
+
+.mb-8{
+
+    margin-bottom:8px;
+
+}
+
+.mb-12{
+
+    margin-bottom:12px;
+
+}
+
+.mb-16{
+
+    margin-bottom:16px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.w-100{
+
+    width:100%;
+
+}
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-column{
+
+    flex-direction:column;
+
+}
+
+.flex-center{
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.space-between{
+
+    justify-content:space-between;
+
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width:480px){
+
+    body{
+
+        padding:14px;
+
+    }
+
+    .home-card{
+
+        margin-top:24px;
+
+        padding:24px 18px;
+
+    }
+
+    .timer-display{
+
+        font-size:3.2rem;
+
+    }
+
+    .control-button{
+
+        min-height:68px;
+
+        font-size:1.3rem;
+
+    }
+
+    .lane-time{
+
+        font-size:1.4rem;
+
+    }
+
+}
+
+
+/* ==========================================================
+   END OF STYLE.CSS
+   ========================================================== */
