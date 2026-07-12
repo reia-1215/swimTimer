@@ -587,15 +587,17 @@ async function startSequence(){
 
         starterAudio.onended = async ()=>{
 
-    await startRace();
-
     startLocked = false;
+
+    await startRace();
 
     startButton.disabled = false;
 
 };
 
-    }
+}
+
+    
     catch(error){
 
         console.error(error);
